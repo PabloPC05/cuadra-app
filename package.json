@@ -1,0 +1,27 @@
+{
+  "name": "cuadra",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cuadra: app móvil (React Native) para repartir gastos entre amigos, con API y servidor MCP.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --watch --disable-warning=ExperimentalWarning server/index.ts",
+    "start": "node --disable-warning=ExperimentalWarning server/index.ts",
+    "mobile": "cd mobile && npx expo start",
+    "typecheck": "tsc -p tsconfig.json && cd mobile && tsc --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --test \"shared/**/*.test.ts\" \"server/**/*.test.ts\" \"mcp/**/*.test.ts\" \"core/**/*.test.ts\" \"cli/**/*.test.ts\"",
+    "mcp": "node --disable-warning=ExperimentalWarning mcp/index.ts",
+    "cuadra": "node --experimental-strip-types --disable-warning=ExperimentalWarning cli/cuadra.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# La CLI de Cuadra: bin/cuadra ver piso
+# Node ≥ 22.6 necesita --experimental-strip-types (Node 24 lo acepta igual).
+exec node --experimental-strip-types --disable-warning=ExperimentalWarning "$(dirname "$(readlink -f "$0")")/../cli/cuadra.ts" "$@"
